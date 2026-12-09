@@ -1,4 +1,4 @@
-# Checker Framework Compile-Time Security Extension
+﻿# Checker Framework Compile-Time Security Extension
 
 A pluggable Java compiler (`javac`) static analysis extension built on the **Checker Framework (`3.42.0`)** that enforces compile-time taint tracking to prevent injection vulnerabilities before bytecode generation.
 
@@ -24,28 +24,26 @@ The extension introduces three independent, fail-closed subtyping lattices ($\te
 ## Repository Structure
 
 ```text
-├── .github/workflows/ci.yml              # Multi-OS CI, OWASP SCA & Gitleaks pipeline
-├── pom.xml                               # Maven build, Checker Framework 3.42.0 & OWASP Dependency-Check
-├── src/
-│   ├── main/java/org/checkerframework/checker/
-│   │   ├── sqli/                         # SQL Injection checker, factory, qualifiers & sanitizer
-│   │   ├── pathtraversal/                # Path Traversal checker & qualifiers
-│   │   └── commandinjection/             # Command Injection checker & qualifiers
-│   ├── main/resources/org/checkerframework/checker/
-│   │   └── {sqli,pathtraversal,commandinjection}/jdk.astub
-│   └── test/java/org/checkerframework/checker/
-│       └── {sqli,pathtraversal,commandinjection}/*Test.java
-└── tests/
-    └── {sqli,pathtraversal,commandinjection}/*TestCases.java
+â”œâ”€â”€ .github/workflows/ci.yml              # Multi-OS CI, OWASP SCA & Gitleaks pipeline
+â”œâ”€â”€ pom.xml                               # Maven build, Checker Framework 3.42.0 & OWASP Dependency-Check
+â”œâ”€â”€ src/
+â”‚   â”œâ”€â”€ main/java/org/checkerframework/checker/
+â”‚   â”‚   â”œâ”€â”€ sqli/                         # SQL Injection checker, factory, qualifiers & sanitizer
+â”‚   â”‚   â”œâ”€â”€ pathtraversal/                # Path Traversal checker & qualifiers
+â”‚   â”‚   â””â”€â”€ commandinjection/             # Command Injection checker & qualifiers
+â”‚   â”œâ”€â”€ main/resources/org/checkerframework/checker/
+â”‚   â”‚   â””â”€â”€ {sqli,pathtraversal,commandinjection}/jdk.astub
+â”‚   â””â”€â”€ test/java/org/checkerframework/checker/
+â”‚       â””â”€â”€ {sqli,pathtraversal,commandinjection}/*Test.java
+â””â”€â”€ tests/
+    â””â”€â”€ {sqli,pathtraversal,commandinjection}/*TestCases.java
 mvn clean test --batch-mode
 mvn dependency:tree
 
 # Linux / macOS
-export NVD_API_KEY="your-nvd-api-key"
+export NVD_API_KEY="<YOUR_NVD_API_KEY>"
 mvn org.owasp:dependency-check-maven:check --batch-mode
 
 # Windows PowerShell
-$env:NVD_API_KEY="your-nvd-api-key"
+$env:NVD_API_KEY="<YOUR_NVD_API_KEY>"
 mvn org.owasp:dependency-check-maven:check --batch-mode
-License
-This project is licensed under the MIT License — see the LICENSE file for details.

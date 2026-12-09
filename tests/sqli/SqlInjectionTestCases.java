@@ -19,6 +19,7 @@ public class SqlInjectionTestCases {
 
     void testSafeQuery(Statement stmt, @Untainted String safeInput) throws Exception {
         stmt.executeQuery("SELECT * FROM users WHERE id = '" + safeInput + "'");
+ 
     }
 
     // Evasion proof: Reflection erases static @Untainted sink contract (0 compiler errors)
